@@ -823,7 +823,7 @@
       <div class="list" id="adminList"></div>
     </section>
 
-    <!-- TAB 3: GOALS & DATA -->
+    <!-- TAB 3: SETTINGS -->
     <section id="tab-goals" class="hidden">
       <div class="card" style="margin-bottom: 12px;">
         <h3 class="section-title">Daily Targets</h3>
@@ -848,11 +848,8 @@
         <button class="btn btn-primary" style="width: 100%;" id="saveGoalsBtn">Save Targets</button>
       </div>
 
-      <div class="card" style="margin-bottom: 12px;">
+      <div class="card">
         <h3 class="section-title">Google Sheet Sync (Inventory)</h3>
-        <p style="margin: 0 0 10px; font-size: 13px; color: var(--muted);">
-          Manually pull or push your <strong>Inventory</strong> tab using your private Apps Script link. Items match by their hidden ID so renaming foods stays synced.
-        </p>
         <div class="field">
           <label for="syncUrl">Apps Script Web App URL</label>
           <input id="syncUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
@@ -867,23 +864,13 @@
         </div>
         <div id="syncStatus" style="font-size: 12px; color: var(--muted); min-height: 16px;">Not synced yet.</div>
       </div>
-
-      <div class="card">
-        <h3 class="section-title">Backup & Data</h3>
-        <p style="margin: 0 0 12px; font-size: 13px; color: var(--muted);">
-          Your inventory and daily counts save automatically on this device. Export a backup anytime if you switch phones.
-        </p>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <button class="btn" id="exportBtn">Export Backup (JSON)</button>
-          <label class="btn" style="cursor: pointer;">
-            Import Backup (JSON)
-            <input id="importInput" type="file" accept="application/json" class="hidden" />
-          </label>
-          <button class="btn btn-danger" id="restoreDefaultsBtn">Restore Default Inventory (24 Items)</button>
-        </div>
-      </div>
     </section>
   </div>
+
+  <!-- Hidden iOS 18+ Taptic Engine switch for haptic feedback -->
+  <label id="hapticLabel" style="position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;left:-9999px;" aria-hidden="true">
+    <input id="hapticSwitch" type="checkbox" switch />
+  </label>
 
   <!-- BOTTOM NAVIGATION -->
   <nav class="nav" aria-label="Primary">
@@ -897,8 +884,8 @@
         Foods
       </button>
       <button class="nav-btn" data-tab="goals">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></svg>
-        Goals
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
       </button>
     </div>
   </nav>
@@ -998,7 +985,7 @@
       'granola': 1
     };
 
-    const DEFAULT_GOALS = { calories: 2000, protein: 150, fiber: 30, carbs: 200 };
+    const DEFAULT_GOALS = { calories: 2100, protein: 135, fiber: 50, carbs: 200 };
     const DEFAULT_PREFS = {
       todayView: 'list',
       foodsView: 'list',
@@ -1042,7 +1029,15 @@
             const migrated = migrateInventory({
               foods: parsed.foods,
               counts: parsed.counts || {},
-              goals: { ...DEFAULT_GOALS, ...(parsed.goals || {}) },
+              goals: (() => {
+                const g = parsed.goals || {};
+                const isOldDefault =
+                  Number(g.calories) === 2000 &&
+                  Number(g.protein) === 150 &&
+                  Number(g.fiber) === 30 &&
+                  Number(g.carbs) === 200;
+                return isOldDefault ? clone(DEFAULT_GOALS) : { ...DEFAULT_GOALS, ...g };
+              })(),
               prefs: { ...DEFAULT_PREFS, ...(parsed.prefs || {}) },
               inventoryVersion: parsed.inventoryVersion || 1
             });
@@ -1088,6 +1083,20 @@
       el.classList.add('show');
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    // Tactile haptic feedback (native vibrate on Android, hidden iOS 18+ switch tap on iPhone Safari)
+    function triggerHaptic() {
+      try {
+        if (navigator.vibrate) {
+          navigator.vibrate(12);
+          return;
+        }
+      } catch (e) {}
+      try {
+        const label = document.getElementById('hapticLabel');
+        if (label) label.click();
+      } catch (e) {}
     }
 
     function escapeHtml(s) {
@@ -1374,7 +1383,10 @@
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
-    document.getElementById('headerActionBtn').addEventListener('click', () => openFoodModal(null));
+    document.getElementById('headerActionBtn').addEventListener('click', () => {
+      triggerHaptic();
+      openFoodModal(null);
+    });
     document.getElementById('closeModalBtn').addEventListener('click', closeFoodModal);
     document.getElementById('foodModal').addEventListener('click', (e) => {
       if (e.target.id === 'foodModal') closeFoodModal();
@@ -1477,9 +1489,11 @@
       const cur = Number(state.counts[id] || 0);
       if (action === 'inc') {
         state.counts[id] = Math.round((cur + 1) * 100) / 100;
+        triggerHaptic();
       } else if (action === 'dec') {
         state.counts[id] = Math.max(0, Math.round((cur - 1) * 100) / 100);
         if (state.counts[id] === 0) delete state.counts[id];
+        triggerHaptic();
       } else if (action === 'edit-count') {
         const val = prompt('Enter servings (e.g. 0, 0.5, 1, 2):', String(cur));
         if (val === null) return;
@@ -1525,6 +1539,7 @@
         showToast('Food added');
       }
       saveState();
+      triggerHaptic();
       closeFoodModal();
       renderAll();
     });
@@ -1551,60 +1566,8 @@
       };
       saveState();
       updateSummary();
+      triggerHaptic();
       showToast('Targets saved');
-    });
-
-    document.getElementById('exportBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `diet-tracker-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup exported');
-    });
-
-    document.getElementById('importInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result));
-          if (!Array.isArray(parsed.foods)) throw new Error('Invalid format');
-          state = migrateInventory({
-            foods: parsed.foods,
-            counts: parsed.counts || {},
-            goals: { ...DEFAULT_GOALS, ...(parsed.goals || {}) },
-            prefs: { ...DEFAULT_PREFS, ...(parsed.prefs || {}) },
-            inventoryVersion: parsed.inventoryVersion || 1
-          });
-          saveState();
-          renderAll();
-          showToast('Backup imported');
-        } catch (err) {
-          alert('Could not read that backup file. Please select a valid Diet Tracker JSON backup.');
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
-
-    document.getElementById('restoreDefaultsBtn').addEventListener('click', () => {
-      if (!confirm('Restore the default 24 inventory items from Diet Calculator? This will replace your current food list.')) return;
-      state = {
-        foods: clone(DEFAULT_FOODS),
-        counts: clone(DEFAULT_COUNTS),
-        goals: clone(DEFAULT_GOALS),
-        prefs: state.prefs,
-        inventoryVersion: 2
-      };
-      todaySelectedCategories.clear();
-      adminSelectedCategories.clear();
-      saveState();
-      renderAll();
-      showToast('Restored default inventory');
     });
 
     // --- Google Sheet Inventory Sync (matches by hidden food ID) ---
@@ -1737,6 +1700,7 @@
         syncConfig.lastSyncedAt = data.syncedAt || new Date().toISOString();
         saveSyncConfig();
         renderAll();
+        triggerHaptic();
         showToast('Pulled from Sheet');
       } catch (err) {
         setSyncStatus(`Pull failed: ${err.message}`, true);
@@ -1773,6 +1737,7 @@
         syncConfig.lastSyncedAt = data.syncedAt || new Date().toISOString();
         saveSyncConfig();
         renderSyncSettings();
+        triggerHaptic();
         showToast(`Pushed ${data.count} foods to Sheet`);
       } catch (err) {
         setSyncStatus(`Push failed: ${err.message}`, true);

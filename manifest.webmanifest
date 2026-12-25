@@ -4,8 +4,8 @@
   "description": "Personal daily calorie, protein, fiber, and carb tracker.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f7f2e8",
-  "theme_color": "#34454c",
+  "background_color": "#ebd3a2",
+  "theme_color": "#ae5224",
   "orientation": "portrait",
   "icons": [
     {

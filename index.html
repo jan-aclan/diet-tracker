@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
   <title>Diet Tracker</title>
-  <meta name="theme-color" content="#34454c" />
+  <meta name="theme-color" content="#ae5224" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Diet Tracker" />
@@ -13,56 +13,32 @@
   <link rel="apple-touch-icon" href="./icon.svg" />
   <style>
     :root {
-      /* Base palette: #bb7125 (amber), #ebd3a2 (sand), #6b7140 (olive), #34454c (slate) */
-      --bg: #f7f2e8;
-      --card: #fffdf9;
-      --card-muted: #f2e8d4;
-      --text: #222e33;
-      --muted: #53646b;
-      --border: #dfd0b2;
-      --primary: #6b7140;
-      --primary-strong: #525730;
-      --primary-soft: rgba(107, 113, 64, 0.14);
-      --cal: #bb7125;
-      --cal-soft: rgba(187, 113, 37, 0.14);
-      --protein: #6b7140;
-      --protein-soft: rgba(107, 113, 64, 0.14);
-      --fiber: #9d7d40;
-      --fiber-soft: rgba(157, 125, 64, 0.16);
-      --carbs: #34454c;
-      --carbs-soft: rgba(52, 69, 76, 0.13);
-      --sand: #ebd3a2;
-      --danger: #a8422d;
-      --danger-soft: rgba(168, 66, 45, 0.12);
-      --shadow: 0 2px 10px rgba(52, 69, 76, 0.08);
-      --nav-bg: rgba(255, 253, 249, 0.92);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #1c2529;
-        --card: #273439;
-        --card-muted: #34454c;
-        --text: #f5ebd5;
-        --muted: #cbbda1;
-        --border: #43565e;
-        --primary: #939b59;
-        --primary-strong: #c1c984;
-        --primary-soft: rgba(147, 155, 89, 0.22);
-        --cal: #de9245;
-        --cal-soft: rgba(222, 146, 69, 0.22);
-        --protein: #9ea762;
-        --protein-soft: rgba(158, 167, 98, 0.22);
-        --fiber: #ebd3a2;
-        --fiber-soft: rgba(235, 211, 162, 0.18);
-        --carbs: #8fb0bd;
-        --carbs-soft: rgba(143, 176, 189, 0.2);
-        --sand: #ebd3a2;
-        --danger: #e47a63;
-        --danger-soft: rgba(228, 122, 99, 0.2);
-        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-        --nav-bg: rgba(28, 37, 41, 0.94);
-      }
+      /* Palette:
+         #ebd3a2 Ivory Buff   — main background & card base
+         #ae5224 Burnt Sienna — app icon, Today/Foods/Goals nav, Calories
+         #6b7140 Olive Green  — Protein, selected state, + buttons, Save
+         #40456a Violet Blue  — Add Food, All/Selected toggle, Tile/List toggle, Carbs, text base
+      */
+      --bg: #ebd3a2;
+      --card: #f7ebd1;
+      --card-muted: #ebd3a2;
+      --text: #1f2236;
+      --muted: #4a4e6b;
+      --border: #c3a46e;
+      --border-strong: #b99961;
+      --sienna: #ae5224;
+      --sienna-text: #9c461b;
+      --sienna-soft: rgba(174, 82, 36, 0.15);
+      --olive: #6b7140;
+      --olive-text: #454a24;
+      --olive-soft: rgba(107, 113, 64, 0.18);
+      --violet: #40456a;
+      --violet-text: #2b2f4d;
+      --violet-soft: rgba(64, 69, 106, 0.13);
+      --fiber: #8c6e2f;
+      --track: rgba(64, 69, 106, 0.18);
+      --shadow: 0 2px 10px rgba(31, 34, 54, 0.10);
+      --nav-bg: rgba(247, 235, 209, 0.96);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -80,7 +56,7 @@
     .app {
       max-width: 580px;
       margin: 0 auto;
-      padding: calc(24px + env(safe-area-inset-top)) 14px calc(94px + env(safe-area-inset-bottom));
+      padding: calc(24px + env(safe-area-inset-top)) 14px calc(98px + env(safe-area-inset-bottom));
     }
 
     header.topbar {
@@ -96,8 +72,8 @@
       gap: 10px;
     }
     .brand-icon {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       overflow: hidden;
       flex-shrink: 0;
@@ -111,12 +87,14 @@
     .brand h1 {
       margin: 0;
       font-size: 20px;
-      font-weight: 750;
+      font-weight: 800;
       letter-spacing: -0.02em;
+      color: var(--violet-text);
     }
     .subtitle {
       font-size: 12px;
       color: var(--muted);
+      font-weight: 500;
     }
 
     .card {
@@ -169,9 +147,9 @@
       margin-left: 3px;
     }
     .progress-track {
-      height: 6px;
+      height: 7px;
       border-radius: 999px;
-      background: var(--border);
+      background: var(--track);
       overflow: hidden;
       margin-top: 6px;
     }
@@ -200,78 +178,128 @@
     }
     .sec-val {
       font-weight: 700;
-      color: var(--text);
+      color: var(--violet-text);
     }
     .sec-val span {
-      font-weight: 400;
+      font-weight: 500;
       color: var(--muted);
     }
 
     .controls {
       display: flex;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .search-input {
-      flex: 1;
-      min-width: 0;
+      width: 100%;
       background: var(--card);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
       padding: 9px 12px;
       font-size: 14px;
+      font-weight: 500;
       outline: none;
     }
+    .search-input::placeholder { color: #5b5f7a; }
     .search-input:focus {
-      border-color: var(--primary);
+      border-color: var(--violet);
+      box-shadow: 0 0 0 1px var(--violet);
     }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    /* Squared-off Violet Blue switch for All | Selected (matches Tile | List toggle) */
+    .seg-switch {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 2px;
+      width: 176px;
+    }
+    .seg-switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: calc(50% - 2px);
+      height: calc(100% - 4px);
+      border-radius: 7px;
+      background: var(--violet);
+      transition: transform 0.18s cubic-bezier(.4, 0, .2, 1);
+      box-shadow: 0 1px 3px rgba(31, 34, 54, 0.25);
+    }
+    .seg-switch[data-state="selected"] .seg-switch-thumb {
+      transform: translateX(100%);
+    }
+    .seg-switch button {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    .seg-switch[data-state="all"] button[data-filter="all"],
+    .seg-switch[data-state="selected"] button[data-filter="selected"] {
+      color: #fff8ee;
+    }
+    .seg-switch[data-state="all"] button[data-filter="selected"],
+    .seg-switch[data-state="selected"] button[data-filter="all"] {
+      color: var(--violet);
+    }
+
     .sort-select {
       background: var(--card);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 10px;
-      font-size: 13px;
-      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 12px;
+      font-weight: 700;
       outline: none;
-      max-width: 170px;
-      flex-shrink: 0;
+      max-width: 168px;
+      cursor: pointer;
     }
     .sort-select:focus {
-      border-color: var(--primary);
+      border-color: var(--violet);
     }
 
-    .chip-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
     .chip {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--card);
-      color: var(--muted);
+      color: var(--violet-text);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 6px 11px;
-      border-radius: 999px;
+      border-radius: 10px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
-    .chip.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary-strong);
-    }
     .chip.cat-active {
-      background: var(--cal-soft);
-      border-color: var(--cal);
-      color: var(--cal);
+      background: var(--sienna-soft);
+      border-color: var(--sienna);
+      color: #8c3d15;
+    }
+    .chip.cat-idle {
+      background: var(--violet-soft);
+      border-color: transparent;
+      color: var(--violet-text);
     }
 
     .filter-panel {
@@ -302,17 +330,17 @@
     .view-toggle {
       display: inline-flex;
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 10px;
       padding: 2px;
       gap: 2px;
     }
     .view-btn {
-      width: 30px;
-      height: 28px;
+      width: 31px;
+      height: 29px;
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: var(--violet);
       border-radius: 7px;
       display: grid;
       place-items: center;
@@ -320,16 +348,17 @@
     }
     .view-btn svg { width: 16px; height: 16px; }
     .view-btn.active {
-      background: var(--primary-soft);
-      color: var(--primary-strong);
+      background: var(--violet);
+      color: #fff8ee;
+      box-shadow: 0 1px 3px rgba(31, 34, 54, 0.25);
     }
 
     .btn {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--card);
-      color: var(--text);
+      color: var(--violet-text);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 8px 12px;
       border-radius: 10px;
       cursor: pointer;
@@ -338,20 +367,26 @@
       justify-content: center;
       gap: 6px;
     }
+    .btn-violet {
+      background: var(--violet);
+      border-color: var(--violet);
+      color: #fff8ee;
+      box-shadow: 0 2px 6px rgba(64, 69, 106, 0.28);
+    }
     .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fffdf9;
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff8ee;
     }
     .btn-danger {
-      background: var(--danger-soft);
-      border-color: transparent;
-      color: var(--danger);
+      background: var(--sienna-soft);
+      border-color: rgba(174, 82, 36, 0.48);
+      color: #8c3d15;
     }
     .btn-sm {
-      padding: 5px 10px;
+      padding: 6px 11px;
       font-size: 12px;
-      border-radius: 8px;
+      border-radius: 9px;
     }
     .ml-auto { margin-left: auto; }
 
@@ -374,8 +409,8 @@
       transition: border-color 0.15s ease;
     }
     .food-item.selected {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 1px var(--primary), var(--shadow);
+      border-color: var(--olive);
+      box-shadow: 0 0 0 2px var(--olive), var(--shadow);
     }
 
     /* TILE VIEW (2 per row) */
@@ -399,7 +434,7 @@
     .list.tile-view .stepper {
       justify-content: space-between;
       width: 100%;
-      padding-top: 6px;
+      padding-top: 7px;
       border-top: 1px solid var(--border);
     }
     .list.tile-view .step-btn {
@@ -422,14 +457,15 @@
       flex-wrap: wrap;
     }
     .food-name {
-      font-weight: 650;
+      font-weight: 700;
       font-size: 15px;
-      color: var(--text);
+      color: var(--violet-text);
       word-break: break-word;
     }
     .food-serving {
       font-size: 12px;
       color: var(--muted);
+      font-weight: 500;
     }
     .food-meta {
       display: flex;
@@ -441,31 +477,34 @@
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
+    .macro-cal { color: var(--sienna-text); font-weight: 700; }
+    .macro-pro { color: var(--olive-text); font-weight: 700; }
+
     .pill {
       display: inline-flex;
       align-items: center;
       padding: 2px 7px;
-      border-radius: 999px;
+      border-radius: 6px;
       font-size: 11px;
-      font-weight: 650;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
     .pill-cat {
-      background: var(--carbs-soft);
-      color: var(--carbs);
+      background: var(--violet-soft);
+      color: var(--violet-text);
     }
     .pill-eff-high {
-      background: var(--primary-soft);
-      color: var(--primary-strong);
+      background: var(--olive-soft);
+      color: #3d411f;
+      border: 1px solid var(--olive);
     }
     .pill-eff-low {
-      background: var(--card-muted);
-      color: var(--muted);
-      border: 1px solid var(--border);
+      background: var(--violet-soft);
+      color: var(--violet-text);
     }
     .pill-active-total {
-      background: var(--cal-soft);
-      color: var(--cal);
+      background: var(--sienna-soft);
+      color: #8c3d15;
     }
 
     .stepper {
@@ -478,33 +517,35 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--card-muted);
-      color: var(--text);
+      color: var(--violet-text);
       font-size: 18px;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1;
       display: grid;
       place-items: center;
       cursor: pointer;
     }
     .step-btn.plus {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary-strong);
+      background: var(--olive-soft);
+      border-color: var(--olive);
+      color: #3d411f;
     }
     .step-btn:active { transform: scale(0.94); }
     .step-count {
       min-width: 28px;
       text-align: center;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 15px;
+      color: var(--violet-text);
       font-variant-numeric: tabular-nums;
       cursor: pointer;
       padding: 4px 2px;
       border-radius: 6px;
     }
 
+    /* BOTTOM NAVIGATION — Burnt Sienna active state */
     .nav {
       position: fixed;
       left: 0;
@@ -528,29 +569,31 @@
       background: transparent;
       color: var(--muted);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
       padding: 6px 4px;
-      border-radius: 12px;
+      border-radius: 10px;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
     .nav-btn svg { width: 21px; height: 21px; }
     .nav-btn.active {
-      color: var(--primary-strong);
-      background: var(--primary-soft);
+      background: var(--sienna);
+      color: #fff8ee;
+      box-shadow: 0 2px 6px rgba(174, 82, 36, 0.32);
     }
 
     .hidden { display: none !important; }
 
     .section-title {
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--muted);
+      color: var(--violet-text);
       margin: 0 0 10px;
     }
     .field-grid {
@@ -572,20 +615,20 @@
     .field input, .field select {
       background: var(--card-muted);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 10px;
       padding: 9px 10px;
       font-size: 15px;
       outline: none;
       width: 100%;
     }
-    .field input:focus { border-color: var(--primary); }
+    .field input:focus { border-color: var(--violet); }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(28, 37, 41, 0.55);
+      background: rgba(31, 34, 54, 0.55);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -614,7 +657,8 @@
     .modal-head h2 {
       margin: 0;
       font-size: 18px;
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--violet-text);
     }
 
     .empty-state {
@@ -627,14 +671,14 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(82px + env(safe-area-inset-bottom));
+      bottom: calc(86px + env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      background: #34454c;
-      color: #ebd3a2;
+      background: var(--violet);
+      color: #fff8ee;
       padding: 8px 14px;
-      border-radius: 999px;
+      border-radius: 10px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       z-index: 60;
       opacity: 0;
       pointer-events: none;
@@ -653,7 +697,7 @@
           <div class="subtitle" id="todayDateLabel">Daily Macro Planner</div>
         </div>
       </div>
-      <button class="btn btn-sm" id="headerActionBtn">+ Add Food</button>
+      <button class="btn btn-violet btn-sm" id="headerActionBtn">+ Add Food</button>
     </header>
 
     <!-- TAB 1: TODAY -->
@@ -665,11 +709,11 @@
               <span>Calories</span>
               <span id="calRemaining">--</span>
             </div>
-            <div class="macro-value" style="color: var(--cal);">
-              <span id="totalCalories">0</span><span class="macro-target" id="calTargetLbl">/ 2,000</span>
+            <div class="macro-value" style="color: var(--sienna-text);">
+              <span id="totalCalories">0</span><span class="macro-target" id="calTargetLbl">/ 2,000 cal</span>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" id="calBar" style="width: 0%; background: var(--cal);"></div>
+              <div class="progress-fill" id="calBar" style="width: 0%; background: var(--sienna);"></div>
             </div>
           </div>
           <div class="macro-box">
@@ -677,11 +721,11 @@
               <span>Protein</span>
               <span id="proteinRemaining">--</span>
             </div>
-            <div class="macro-value" style="color: var(--protein);">
+            <div class="macro-value" style="color: var(--olive-text);">
               <span id="totalProtein">0g</span><span class="macro-target" id="proteinTargetLbl">/ 150g</span>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" id="proteinBar" style="width: 0%; background: var(--protein);"></div>
+              <div class="progress-fill" id="proteinBar" style="width: 0%; background: var(--olive);"></div>
             </div>
           </div>
         </div>
@@ -701,28 +745,39 @@
               <span class="sec-val" id="totalCarbs">0g <span>/ 200g</span></span>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" id="carbsBar" style="width: 0%; background: var(--carbs);"></div>
+              <div class="progress-fill" id="carbsBar" style="width: 0%; background: var(--violet);"></div>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- Row 1: Search -->
       <div class="controls">
         <input class="search-input" id="todaySearch" type="search" placeholder="Search foods..." />
-        <select id="todaySort" class="sort-select" aria-label="Sort today's foods">
-          <option value="name">Alphabetical (Name)</option>
-          <option value="category">Alphabetical (Category)</option>
-          <option value="protein">Highest protein</option>
-          <option value="eff">Highest protein ratio</option>
-        </select>
       </div>
-      <div class="chip-row">
-        <button class="chip active" data-filter="all">All (<span id="countAll">0</span>)</button>
-        <button class="chip" data-filter="selected">Selected (<span id="countSelected">0</span>)</button>
+
+      <!-- Row 2: Squared-off All | Selected switch (no counts) + Reset on right -->
+      <div class="row-between">
+        <div class="seg-switch" id="todaySwitch" data-state="all" role="group" aria-label="Show all or selected foods">
+          <div class="seg-switch-thumb"></div>
+          <button type="button" data-filter="all">All</button>
+          <button type="button" data-filter="selected">Selected</button>
+        </div>
+        <button class="btn btn-sm btn-danger" id="resetDayBtn">Reset</button>
+      </div>
+
+      <!-- Row 3: Filter + Sort on left, Tile/List toggle on right -->
+      <div class="controls">
         <button class="chip" id="todayFilterToggle" aria-expanded="false">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-          <span id="todayFilterLbl">Category</span>
+          <span id="todayFilterLbl">Filter</span>
         </button>
+        <select id="todaySort" class="sort-select" aria-label="Sort today's foods">
+          <option value="name">A to Z (Name)</option>
+          <option value="category">A to Z (Category)</option>
+          <option value="protein">Best protein</option>
+          <option value="eff">Best protein ratio</option>
+        </select>
         <div class="view-toggle ml-auto" role="group" aria-label="Today view mode">
           <button class="view-btn active" data-view-target="today" data-view-mode="list" title="List view" aria-label="List view">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
@@ -731,10 +786,9 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           </button>
         </div>
-        <button class="btn btn-sm btn-danger" id="resetDayBtn">Reset</button>
       </div>
-      <div class="filter-panel hidden" id="todayFilterPanel"></div>
 
+      <div class="filter-panel hidden" id="todayFilterPanel"></div>
       <div class="list" id="todayList"></div>
     </section>
 
@@ -742,18 +796,18 @@
     <section id="tab-foods" class="hidden">
       <div class="controls">
         <input class="search-input" id="adminSearch" type="search" placeholder="Search inventory..." />
-        <select id="adminSort" class="sort-select" aria-label="Sort inventory">
-          <option value="name">Alphabetical (Name)</option>
-          <option value="category">Alphabetical (Category)</option>
-          <option value="protein">Highest protein</option>
-          <option value="eff">Highest protein ratio</option>
-        </select>
       </div>
-      <div class="chip-row">
+      <div class="controls">
         <button class="chip" id="adminFilterToggle" aria-expanded="false">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-          <span id="adminFilterLbl">Category</span>
+          <span id="adminFilterLbl">Filter</span>
         </button>
+        <select id="adminSort" class="sort-select" aria-label="Sort inventory">
+          <option value="name">A to Z (Name)</option>
+          <option value="category">A to Z (Category)</option>
+          <option value="protein">Best protein</option>
+          <option value="eff">Best protein ratio</option>
+        </select>
         <div class="view-toggle ml-auto" role="group" aria-label="Foods view mode">
           <button class="view-btn active" data-view-target="foods" data-view-mode="list" title="List view" aria-label="List view">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
@@ -763,8 +817,8 @@
           </button>
         </div>
       </div>
-      <div class="filter-panel hidden" id="adminFilterPanel"></div>
 
+      <div class="filter-panel hidden" id="adminFilterPanel"></div>
       <div class="list" id="adminList"></div>
     </section>
 
@@ -774,7 +828,7 @@
         <h3 class="section-title">Daily Targets</h3>
         <div class="field-grid">
           <div class="field">
-            <label for="goalCalories">Calories (kcal)</label>
+            <label for="goalCalories">Calories (cal)</label>
             <input id="goalCalories" type="number" min="0" step="50" />
           </div>
           <div class="field">
@@ -814,15 +868,15 @@
   <nav class="nav" aria-label="Primary">
     <div class="nav-inner">
       <button class="nav-btn active" data-tab="today">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 15 2 2 4-4"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 15 2 2 4-4"/></svg>
         Today
       </button>
       <button class="nav-btn" data-tab="foods">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/><circle cx="19" cy="17" r="2"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/><circle cx="19" cy="17" r="2"/></svg>
         Foods
       </button>
       <button class="nav-btn" data-tab="goals">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></svg>
         Goals
       </button>
     </div>
@@ -854,7 +908,7 @@
         </div>
         <div class="field-grid">
           <div class="field">
-            <label for="fCalories">Calories (kcal)</label>
+            <label for="fCalories">Calories (cal)</label>
             <input id="fCalories" type="number" min="0" step="1" required />
           </div>
           <div class="field">
@@ -886,7 +940,7 @@
   <script>
     const STORAGE_KEY = 'diet_tracker_state_v1';
 
-    // Synced from the updated "Inventory" tab in Diet Calculator (24 items)
+    // Synced from the "Inventory" tab in Diet Calculator (24 items)
     const DEFAULT_FOODS = [
       { id: 'milk', name: 'Milk', category: 'Dairy', serving: '300ml', calories: 175, protein: 15, fiber: 0, carbs: 0 },
       { id: 'whey', name: 'Whey', category: 'Dairy', serving: '44g', calories: 180, protein: 30, fiber: 0, carbs: 0 },
@@ -1057,28 +1111,27 @@
 
     function renderFilterPanel(panelId, labelId, toggleId, selectedSet, sectionKey) {
       const cats = getAllCategories();
-      // Drop any category that no longer exists
       for (const c of Array.from(selectedSet)) {
         if (!cats.includes(c)) selectedSet.delete(c);
       }
       const toggleBtn = document.getElementById(toggleId);
       const lbl = document.getElementById(labelId);
       if (selectedSet.size > 0) {
-        lbl.textContent = `Category (${selectedSet.size})`;
+        lbl.textContent = `Filter (${selectedSet.size})`;
         toggleBtn.classList.add('cat-active');
       } else {
-        lbl.textContent = 'Category';
+        lbl.textContent = 'Filter';
         toggleBtn.classList.remove('cat-active');
       }
 
       const panel = document.getElementById(panelId);
       panel.innerHTML = `
         <div class="filter-panel-label">
-          <span>Filter by category (multi-select)</span>
-          ${selectedSet.size > 0 ? `<button class="btn btn-sm" style="padding:2px 8px;font-size:11px;" data-clear-cats="${sectionKey}">Clear</button>` : ''}
+          <span>Categories (multi-select)</span>
+          ${selectedSet.size > 0 ? `<button class="btn btn-sm" style="padding:2px 8px;font-size:11px;color:var(--sienna-text);" data-clear-cats="${sectionKey}">Clear</button>` : ''}
         </div>
         ${cats.map((c) => `
-          <button class="chip ${selectedSet.has(c) ? 'cat-active' : ''}" data-cat-section="${sectionKey}" data-cat-value="${escapeHtml(c)}">
+          <button class="chip ${selectedSet.has(c) ? 'cat-active' : 'cat-idle'}" data-cat-section="${sectionKey}" data-cat-value="${escapeHtml(c)}">
             ${escapeHtml(c)}
           </button>
         `).join('')}
@@ -1097,11 +1150,10 @@
     }
 
     function updateSummary() {
-      let cal = 0, pro = 0, fib = 0, carb = 0, selectedCount = 0;
+      let cal = 0, pro = 0, fib = 0, carb = 0;
       for (const f of state.foods) {
         const c = Number(state.counts[f.id] || 0);
         if (c > 0) {
-          selectedCount++;
           cal += f.calories * c;
           pro += f.protein * c;
           fib += (f.fiber || 0) * c;
@@ -1110,7 +1162,7 @@
       }
       const g = state.goals;
       document.getElementById('totalCalories').textContent = fmtInt(cal);
-      document.getElementById('calTargetLbl').textContent = `/ ${fmtInt(g.calories)}`;
+      document.getElementById('calTargetLbl').textContent = `/ ${fmtInt(g.calories)} cal`;
       document.getElementById('totalProtein').textContent = `${fmtNum(pro)}g`;
       document.getElementById('proteinTargetLbl').textContent = `/ ${fmtNum(g.protein)}g`;
       document.getElementById('totalFiber').innerHTML = `${fmtNum(fib)}g <span>/ ${fmtNum(g.fiber)}g</span>`;
@@ -1126,9 +1178,6 @@
       document.getElementById('proteinBar').style.width = `${pct(pro, g.protein)}%`;
       document.getElementById('fiberBar').style.width = `${pct(fib, g.fiber)}%`;
       document.getElementById('carbsBar').style.width = `${pct(carb, g.carbs)}%`;
-
-      document.getElementById('countAll').textContent = state.foods.length;
-      document.getElementById('countSelected').textContent = selectedCount;
     }
 
     function renderToday() {
@@ -1158,11 +1207,11 @@
         const eff = proteinPer10(f);
         const effClass = eff >= 1.0 ? 'pill-eff-high' : 'pill-eff-low';
         const extras = [];
-        if (f.fiber > 0) extras.push(`${fmtNum(f.fiber)}g Fib`);
-        if (f.carbs > 0) extras.push(`${fmtNum(f.carbs)}g C`);
+        if (f.fiber > 0) extras.push(`${fmtNum(f.fiber)}g Fiber`);
+        if (f.carbs > 0) extras.push(`${fmtNum(f.carbs)}g carbs`);
         const extraTxt = extras.length ? ` · ${extras.join(' · ')}` : '';
         const selectedBadge = c > 1
-          ? `<span class="pill pill-active-total">${fmtNum(f.protein * c)}g P · ${fmtInt(f.calories * c)} cal</span>`
+          ? `<span class="pill pill-active-total">${fmtInt(f.calories * c)} cal · ${fmtNum(f.protein * c)}g Protein</span>`
           : '';
         return `
           <div class="food-item ${c > 0 ? 'selected' : ''}" data-id="${escapeHtml(f.id)}">
@@ -1173,8 +1222,8 @@
               </div>
               <div class="food-meta">
                 ${isTile ? '' : `<span class="pill pill-cat">${escapeHtml(cat)}</span>`}
-                <span>${fmtNum(f.protein)}g P · ${fmtInt(f.calories)} cal${extraTxt}</span>
-                <span class="pill ${effClass}">${eff.toFixed(2)} P/10</span>
+                <span><span class="macro-cal">${fmtInt(f.calories)} cal</span> · <span class="macro-pro">${fmtNum(f.protein)}g Protein</span>${extraTxt}</span>
+                <span class="pill ${effClass}">${eff.toFixed(2)}g / 10 cal</span>
                 ${selectedBadge}
               </div>
             </div>
@@ -1220,8 +1269,8 @@
               </div>
               <div class="food-meta">
                 <span class="pill pill-cat">${escapeHtml(cat)}</span>
-                <span>${isTile ? `${fmtInt(f.calories)} cal · ${fmtNum(f.protein)}g P` : `${fmtInt(f.calories)} cal · ${fmtNum(f.protein)}g P · ${fmtNum(f.fiber || 0)}g Fib · ${fmtNum(f.carbs || 0)}g C`}</span>
-                <span class="pill ${effClass}">${eff.toFixed(2)} P/10</span>
+                <span><span class="macro-cal">${fmtInt(f.calories)} cal</span> · <span class="macro-pro">${fmtNum(f.protein)}g Protein</span>${isTile ? '' : ` · ${fmtNum(f.fiber || 0)}g Fiber · ${fmtNum(f.carbs || 0)}g carbs`}</span>
+                <span class="pill ${effClass}">${eff.toFixed(2)}g / 10 cal</span>
               </div>
             </div>
             <button class="btn btn-sm edit-row-btn" data-action="edit-food">Edit</button>
@@ -1312,6 +1361,15 @@
       renderAdmin();
     });
 
+    // All | Selected switch
+    document.querySelectorAll('#todaySwitch button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.getElementById('todaySwitch').dataset.state = currentFilter;
+        renderToday();
+      });
+    });
+
     // View mode (List / Tile) toggles
     document.querySelectorAll('.view-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1364,15 +1422,6 @@
     });
     document.getElementById('adminFilterPanel').addEventListener('click', (e) => {
       handleFilterPanelClick(e, adminSelectedCategories, 'admin', 'adminFilterPanel', 'adminFilterLbl', 'adminFilterToggle', renderAdmin);
-    });
-
-    // All / Selected chips
-    document.querySelectorAll('.chip[data-filter]').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        currentFilter = chip.dataset.filter;
-        document.querySelectorAll('.chip[data-filter]').forEach((c) => c.classList.toggle('active', c === chip));
-        renderToday();
-      });
     });
 
     document.getElementById('resetDayBtn').addEventListener('click', () => {

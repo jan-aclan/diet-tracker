@@ -1,8 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="112" fill="#34454c"/>
-  <circle cx="256" cy="256" r="144" fill="none" stroke="rgba(235,211,162,0.28)" stroke-width="34"/>
-  <path d="M256 112 A144 144 0 0 1 394 298" fill="none" stroke="#bb7125" stroke-width="34" stroke-linecap="round"/>
-  <path d="M394 298 A144 144 0 0 1 132 330" fill="none" stroke="#6b7140" stroke-width="34" stroke-linecap="round"/>
-  <path d="M256 180 C292 180 318 208 318 244 C318 288 284 322 256 322 C228 322 194 288 194 244 C194 208 220 180 256 180 Z" fill="#ebd3a2"/>
-  <path d="M256 180 C266 150 290 138 314 140 C308 166 284 180 256 180 Z" fill="#6b7140"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="512" height="512">
+  <rect width="200" height="200" rx="44" fill="#ebd3a2"/>
+  <!-- Subtle full track -->
+  <rect x="14" y="14" width="172" height="172" rx="34" fill="none" stroke="rgba(64,69,106,0.14)" stroke-width="11"/>
+  <!-- Balanced 3-segment Frame Track (perimeter ~629.6; 3 segments of ~168 + 3 even gaps of ~42) -->
+  <!-- Burnt Sienna (top/top-right) -->
+  <rect x="14" y="14" width="172" height="172" rx="34" fill="none" stroke="#ae5224" stroke-width="11" stroke-linecap="round" stroke-dasharray="168 462" stroke-dashoffset="-14"/>
+  <!-- Olive Green (bottom-right) -->
+  <rect x="14" y="14" width="172" height="172" rx="34" fill="none" stroke="#6b7140" stroke-width="11" stroke-linecap="round" stroke-dasharray="168 462" stroke-dashoffset="-224"/>
+  <!-- Violet Blue (bottom-left/left) -->
+  <rect x="14" y="14" width="172" height="172" rx="34" fill="none" stroke="#40456a" stroke-width="11" stroke-linecap="round" stroke-dasharray="168 462" stroke-dashoffset="-434"/>
+  <!-- Organic Asymmetric Broccoli -->
+  <g transform="rotate(-18 100 106)">
+    <path d="M88 102 C86 122 86 138 92 152 C95 158 106 159 112 154 C118 148 112 128 116 106 Z" fill="#8b9458"/>
+    <path d="M108 122 C119 117 126 112 132 104" fill="none" stroke="#8b9458" stroke-width="9" stroke-linecap="round"/>
+    <path d="M88 116 C79 110 74 104 68 96" fill="none" stroke="#8b9458" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="64" cy="88" r="21" fill="#5e6437"/>
+    <circle cx="78" cy="64" r="24" fill="#6b7140"/>
+    <circle cx="107" cy="58" r="22" fill="#6b7140"/>
+    <circle cx="132" cy="78" r="27" fill="#5e6437"/>
+    <circle cx="138" cy="100" r="18" fill="#6b7140"/>
+    <circle cx="96" cy="84" r="23" fill="#6b7140"/>
+    <path d="M68 52 A16 16 0 0 1 86 48" fill="none" stroke="rgba(235,211,162,0.48)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M126 60 A18 18 0 0 1 144 68" fill="none" stroke="rgba(235,211,162,0.42)" stroke-width="4" stroke-linecap="round"/>
+  </g>
 </svg>

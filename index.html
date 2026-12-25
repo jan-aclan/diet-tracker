@@ -10,7 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="Diet Tracker" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <style>
     :root {
       /* Palette:
@@ -898,8 +899,7 @@
         <div class="field-grid">
           <div class="field">
             <label for="fCategory">Category</label>
-            <input id="fCategory" type="text" list="categorySuggestions" placeholder="e.g., Dairy" />
-            <datalist id="categorySuggestions"></datalist>
+            <select id="fCategory"></select>
           </div>
           <div class="field">
             <label for="fServing">Serving Size</label>
@@ -1077,10 +1077,19 @@
         .replace(/"/g, '&quot;');
     }
 
+    const DEFAULT_CATEGORIES = [
+      'Dairy',
+      'Fruits & Vegetables',
+      'Grains & Carbs',
+      'Meat & Fish',
+      'Snacks'
+    ];
+
     function getAllCategories() {
-      const set = new Set();
+      const set = new Set(DEFAULT_CATEGORIES);
       for (const f of state.foods) {
-        set.add((f.category || '').trim() || 'Uncategorized');
+        const c = (f.category || '').trim();
+        if (c) set.add(c);
       }
       return Array.from(set).sort((a, b) => a.localeCompare(b));
     }
@@ -1105,8 +1114,12 @@
     }
 
     function syncCategorySuggestions() {
-      const dl = document.getElementById('categorySuggestions');
-      dl.innerHTML = getAllCategories().map((c) => `<option value="${escapeHtml(c)}"></option>`).join('');
+      const sel = document.getElementById('fCategory');
+      if (!sel) return;
+      const cur = sel.value;
+      const cats = getAllCategories();
+      sel.innerHTML = cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      if (cur && cats.includes(cur)) sel.value = cur;
     }
 
     function renderFilterPanel(panelId, labelId, toggleId, selectedSet, sectionKey) {
@@ -1211,7 +1224,7 @@
         if (f.carbs > 0) extras.push(`${fmtNum(f.carbs)}g carbs`);
         const extraTxt = extras.length ? ` · ${extras.join(' · ')}` : '';
         const selectedBadge = c > 1
-          ? `<span class="pill pill-active-total">${fmtInt(f.calories * c)} cal · ${fmtNum(f.protein * c)}g Protein</span>`
+          ? `<span class="pill pill-active-total">${fmtInt(f.calories * c)} cal · ${fmtNum(f.protein * c)}g protein</span>`
           : '';
         return `
           <div class="food-item ${c > 0 ? 'selected' : ''}" data-id="${escapeHtml(f.id)}">
@@ -1222,7 +1235,7 @@
               </div>
               <div class="food-meta">
                 ${isTile ? '' : `<span class="pill pill-cat">${escapeHtml(cat)}</span>`}
-                <span><span class="macro-cal">${fmtInt(f.calories)} cal</span> · <span class="macro-pro">${fmtNum(f.protein)}g Protein</span>${extraTxt}</span>
+                <span><span class="macro-cal">${fmtInt(f.calories)} cal</span> · <span class="macro-pro">${fmtNum(f.protein)}g protein</span>${extraTxt}</span>
                 <span class="pill ${effClass}">${eff.toFixed(2)}g / 10 cal</span>
                 ${selectedBadge}
               </div>
@@ -1269,7 +1282,7 @@
               </div>
               <div class="food-meta">
                 <span class="pill pill-cat">${escapeHtml(cat)}</span>
-                <span><span class="macro-cal">${fmtInt(f.calories)} cal</span> · <span class="macro-pro">${fmtNum(f.protein)}g Protein</span>${isTile ? '' : ` · ${fmtNum(f.fiber || 0)}g Fiber · ${fmtNum(f.carbs || 0)}g carbs`}</span>
+                <span><span class="macro-cal">${fmtInt(f.calories)} cal</span> · <span class="macro-pro">${fmtNum(f.protein)}g protein</span>${isTile ? '' : ` · ${fmtNum(f.fiber || 0)}g Fiber · ${fmtNum(f.carbs || 0)}g carbs`}</span>
                 <span class="pill ${effClass}">${eff.toFixed(2)}g / 10 cal</span>
               </div>
             </div>
@@ -1312,7 +1325,7 @@
       document.getElementById('modalTitle').textContent = food ? 'Edit Food' : 'Add Food';
       document.getElementById('editFoodId').value = food ? food.id : '';
       document.getElementById('fName').value = food ? food.name : '';
-      document.getElementById('fCategory').value = food ? (food.category || '') : '';
+      document.getElementById('fCategory').value = food ? (food.category || DEFAULT_CATEGORIES[0]) : DEFAULT_CATEGORIES[0];
       document.getElementById('fServing').value = food ? (food.serving || '') : '';
       document.getElementById('fCalories').value = food ? food.calories : '';
       document.getElementById('fProtein').value = food ? food.protein : '';

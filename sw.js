@@ -1,9 +1,11 @@
-const CACHE_NAME = 'diet-tracker-v3';
+const CACHE_NAME = 'diet-tracker-v4';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './icon-512.png',
+  './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {

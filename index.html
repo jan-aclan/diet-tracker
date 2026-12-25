@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
   <title>Diet Tracker</title>
-  <meta name="theme-color" content="#10b981" />
+  <meta name="theme-color" content="#34454c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Diet Tracker" />
@@ -13,52 +13,55 @@
   <link rel="apple-touch-icon" href="./icon.svg" />
   <style>
     :root {
-      --bg: #f3f5f7;
-      --card: #ffffff;
-      --card-muted: #f8fafb;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --primary: #10b981;
-      --primary-strong: #059669;
-      --primary-soft: rgba(16, 185, 129, 0.12);
-      --cal: #f97316;
-      --cal-soft: rgba(249, 115, 22, 0.12);
-      --protein: #10b981;
-      --protein-soft: rgba(16, 185, 129, 0.12);
-      --fiber: #8b5cf6;
-      --fiber-soft: rgba(139, 92, 246, 0.12);
-      --carbs: #3b82f6;
-      --carbs-soft: rgba(59, 130, 246, 0.12);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.12);
-      --shadow: 0 2px 10px rgba(17, 24, 39, 0.05);
-      --nav-bg: rgba(255, 255, 255, 0.9);
+      /* Base palette: #bb7125 (amber), #ebd3a2 (sand), #6b7140 (olive), #34454c (slate) */
+      --bg: #f7f2e8;
+      --card: #fffdf9;
+      --card-muted: #f2e8d4;
+      --text: #222e33;
+      --muted: #53646b;
+      --border: #dfd0b2;
+      --primary: #6b7140;
+      --primary-strong: #525730;
+      --primary-soft: rgba(107, 113, 64, 0.14);
+      --cal: #bb7125;
+      --cal-soft: rgba(187, 113, 37, 0.14);
+      --protein: #6b7140;
+      --protein-soft: rgba(107, 113, 64, 0.14);
+      --fiber: #9d7d40;
+      --fiber-soft: rgba(157, 125, 64, 0.16);
+      --carbs: #34454c;
+      --carbs-soft: rgba(52, 69, 76, 0.13);
+      --sand: #ebd3a2;
+      --danger: #a8422d;
+      --danger-soft: rgba(168, 66, 45, 0.12);
+      --shadow: 0 2px 10px rgba(52, 69, 76, 0.08);
+      --nav-bg: rgba(255, 253, 249, 0.92);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b0f14;
-        --card: #151b23;
-        --card-muted: #1b232e;
-        --text: #f3f4f6;
-        --muted: #9ca3af;
-        --border: #26303d;
-        --primary: #34d399;
-        --primary-strong: #10b981;
-        --primary-soft: rgba(52, 211, 153, 0.16);
-        --cal: #fb923c;
-        --cal-soft: rgba(251, 146, 60, 0.16);
-        --protein: #34d399;
-        --protein-soft: rgba(52, 211, 153, 0.16);
-        --fiber: #a78bfa;
-        --fiber-soft: rgba(167, 139, 250, 0.16);
-        --carbs: #60a5fa;
-        --carbs-soft: rgba(96, 165, 250, 0.16);
-        --danger: #f87171;
-        --danger-soft: rgba(248, 113, 113, 0.16);
+        --bg: #1c2529;
+        --card: #273439;
+        --card-muted: #34454c;
+        --text: #f5ebd5;
+        --muted: #cbbda1;
+        --border: #43565e;
+        --primary: #939b59;
+        --primary-strong: #c1c984;
+        --primary-soft: rgba(147, 155, 89, 0.22);
+        --cal: #de9245;
+        --cal-soft: rgba(222, 146, 69, 0.22);
+        --protein: #9ea762;
+        --protein-soft: rgba(158, 167, 98, 0.22);
+        --fiber: #ebd3a2;
+        --fiber-soft: rgba(235, 211, 162, 0.18);
+        --carbs: #8fb0bd;
+        --carbs-soft: rgba(143, 176, 189, 0.2);
+        --sand: #ebd3a2;
+        --danger: #e47a63;
+        --danger-soft: rgba(228, 122, 99, 0.2);
         --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-        --nav-bg: rgba(21, 27, 35, 0.9);
+        --nav-bg: rgba(28, 37, 41, 0.94);
       }
     }
 
@@ -75,16 +78,16 @@
     }
 
     .app {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
-      padding: calc(12px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
+      padding: calc(24px + env(safe-area-inset-top)) 14px calc(94px + env(safe-area-inset-bottom));
     }
 
     header.topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       padding: 0 2px;
     }
     .brand {
@@ -93,21 +96,22 @@
       gap: 10px;
     }
     .brand-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #10b981, #059669);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 15px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      overflow: hidden;
       flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .brand h1 {
       margin: 0;
       font-size: 20px;
-      font-weight: 700;
+      font-weight: 750;
       letter-spacing: -0.02em;
     }
     .subtitle {
@@ -125,7 +129,7 @@
 
     .summary-card {
       position: sticky;
-      top: calc(8px + env(safe-area-inset-top));
+      top: calc(12px + env(safe-area-inset-top));
       z-index: 20;
       margin-bottom: 12px;
       backdrop-filter: blur(14px);
@@ -206,7 +210,7 @@
     .controls {
       display: flex;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       align-items: center;
     }
     .search-input {
@@ -223,6 +227,22 @@
     .search-input:focus {
       border-color: var(--primary);
     }
+    .sort-select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      max-width: 170px;
+      flex-shrink: 0;
+    }
+    .sort-select:focus {
+      border-color: var(--primary);
+    }
+
     .chip-row {
       display: flex;
       gap: 6px;
@@ -236,15 +256,74 @@
       color: var(--muted);
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .chip.active {
       background: var(--primary-soft);
       border-color: var(--primary);
       color: var(--primary-strong);
     }
+    .chip.cat-active {
+      background: var(--cal-soft);
+      border-color: var(--cal);
+      color: var(--cal);
+    }
+
+    .filter-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .filter-panel-label {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .view-btn {
+      width: 30px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .view-btn svg { width: 16px; height: 16px; }
+    .view-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-strong);
+    }
+
     .btn {
       border: 1px solid var(--border);
       background: var(--card);
@@ -262,7 +341,7 @@
     .btn-primary {
       background: var(--primary);
       border-color: var(--primary);
-      color: #ffffff;
+      color: #fffdf9;
     }
     .btn-danger {
       background: var(--danger-soft);
@@ -276,6 +355,7 @@
     }
     .ml-auto { margin-left: auto; }
 
+    /* LIST VIEW */
     .list {
       display: flex;
       flex-direction: column;
@@ -295,7 +375,42 @@
     }
     .food-item.selected {
       border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary), var(--shadow);
     }
+
+    /* TILE VIEW (2 per row) */
+    .list.tile-view {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .list.tile-view .food-item {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      padding: 11px;
+      gap: 8px;
+      height: 100%;
+    }
+    .list.tile-view .food-name {
+      font-size: 14px;
+      line-height: 1.25;
+    }
+    .list.tile-view .stepper {
+      justify-content: space-between;
+      width: 100%;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .list.tile-view .step-btn {
+      width: 34px;
+      height: 32px;
+    }
+    .list.tile-view .edit-row-btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
     .food-info {
       min-width: 0;
       flex: 1;
@@ -319,7 +434,7 @@
     .food-meta {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
       margin-top: 4px;
       font-size: 12px;
@@ -334,6 +449,10 @@
       font-size: 11px;
       font-weight: 650;
       font-variant-numeric: tabular-nums;
+    }
+    .pill-cat {
+      background: var(--carbs-soft);
+      color: var(--carbs);
     }
     .pill-eff-high {
       background: var(--primary-soft);
@@ -371,7 +490,7 @@
     }
     .step-btn.plus {
       background: var(--primary-soft);
-      border-color: rgba(16, 185, 129, 0.35);
+      border-color: var(--primary);
       color: var(--primary-strong);
     }
     .step-btn:active { transform: scale(0.94); }
@@ -398,7 +517,7 @@
       padding: 8px 16px calc(10px + env(safe-area-inset-bottom));
     }
     .nav-inner {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -466,7 +585,7 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(28, 37, 41, 0.55);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -503,14 +622,15 @@
       padding: 28px 16px;
       color: var(--muted);
       font-size: 14px;
+      grid-column: 1 / -1;
     }
     .toast {
       position: fixed;
       left: 50%;
       bottom: calc(82px + env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      background: #111827;
-      color: #ffffff;
+      background: #34454c;
+      color: #ebd3a2;
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 13px;
@@ -527,7 +647,7 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-icon">D</div>
+        <div class="brand-icon"><img src="./icon.svg" alt="" /></div>
         <div>
           <h1>Diet Tracker</h1>
           <div class="subtitle" id="todayDateLabel">Daily Macro Planner</div>
@@ -589,26 +709,62 @@
 
       <div class="controls">
         <input class="search-input" id="todaySearch" type="search" placeholder="Search foods..." />
+        <select id="todaySort" class="sort-select" aria-label="Sort today's foods">
+          <option value="name">Alphabetical (Name)</option>
+          <option value="category">Alphabetical (Category)</option>
+          <option value="protein">Highest protein</option>
+          <option value="eff">Highest protein ratio</option>
+        </select>
       </div>
       <div class="chip-row">
         <button class="chip active" data-filter="all">All (<span id="countAll">0</span>)</button>
         <button class="chip" data-filter="selected">Selected (<span id="countSelected">0</span>)</button>
-        <button class="btn btn-sm btn-danger ml-auto" id="resetDayBtn">Reset Day</button>
+        <button class="chip" id="todayFilterToggle" aria-expanded="false">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span id="todayFilterLbl">Category</span>
+        </button>
+        <div class="view-toggle ml-auto" role="group" aria-label="Today view mode">
+          <button class="view-btn active" data-view-target="today" data-view-mode="list" title="List view" aria-label="List view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+          </button>
+          <button class="view-btn" data-view-target="today" data-view-mode="tile" title="Tile view" aria-label="Tile view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </button>
+        </div>
+        <button class="btn btn-sm btn-danger" id="resetDayBtn">Reset</button>
       </div>
+      <div class="filter-panel hidden" id="todayFilterPanel"></div>
 
       <div class="list" id="todayList"></div>
     </section>
 
-    <!-- TAB 2: FOODS (ADMIN) -->
+    <!-- TAB 2: FOODS (INVENTORY) -->
     <section id="tab-foods" class="hidden">
       <div class="controls">
-        <input class="search-input" id="adminSearch" type="search" placeholder="Search food library..." />
-        <select id="adminSort" class="btn" aria-label="Sort foods">
-          <option value="order">Sheet Order</option>
-          <option value="name">A → Z</option>
-          <option value="eff">Best P/10cal</option>
+        <input class="search-input" id="adminSearch" type="search" placeholder="Search inventory..." />
+        <select id="adminSort" class="sort-select" aria-label="Sort inventory">
+          <option value="name">Alphabetical (Name)</option>
+          <option value="category">Alphabetical (Category)</option>
+          <option value="protein">Highest protein</option>
+          <option value="eff">Highest protein ratio</option>
         </select>
       </div>
+      <div class="chip-row">
+        <button class="chip" id="adminFilterToggle" aria-expanded="false">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span id="adminFilterLbl">Category</span>
+        </button>
+        <div class="view-toggle ml-auto" role="group" aria-label="Foods view mode">
+          <button class="view-btn active" data-view-target="foods" data-view-mode="list" title="List view" aria-label="List view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+          </button>
+          <button class="view-btn" data-view-target="foods" data-view-mode="tile" title="Tile view" aria-label="Tile view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="filter-panel hidden" id="adminFilterPanel"></div>
+
       <div class="list" id="adminList"></div>
     </section>
 
@@ -640,7 +796,7 @@
       <div class="card">
         <h3 class="section-title">Backup & Data</h3>
         <p style="margin: 0 0 12px; font-size: 13px; color: var(--muted);">
-          Your food list and daily counts save automatically on this device. Export a backup anytime if you switch phones.
+          Your inventory and daily counts save automatically on this device. Export a backup anytime if you switch phones.
         </p>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <button class="btn" id="exportBtn">Export Backup (JSON)</button>
@@ -648,7 +804,7 @@
             Import Backup (JSON)
             <input id="importInput" type="file" accept="application/json" class="hidden" />
           </label>
-          <button class="btn btn-danger" id="restoreDefaultsBtn">Restore Original 25 Foods</button>
+          <button class="btn btn-danger" id="restoreDefaultsBtn">Restore Default Inventory (24 Items)</button>
         </div>
       </div>
     </section>
@@ -658,15 +814,15 @@
   <nav class="nav" aria-label="Primary">
     <div class="nav-inner">
       <button class="nav-btn active" data-tab="today">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 15 2 2 4-4"/></svg>
         Today
       </button>
       <button class="nav-btn" data-tab="foods">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/><circle cx="19" cy="17" r="2"/></svg>
         Foods
       </button>
       <button class="nav-btn" data-tab="goals">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></svg>
         Goals
       </button>
     </div>
@@ -685,9 +841,16 @@
           <label for="fName">Food Name</label>
           <input id="fName" type="text" placeholder="e.g., Greek yogurt" required />
         </div>
-        <div class="field">
-          <label for="fServing">Serving Size (optional)</label>
-          <input id="fServing" type="text" placeholder="e.g., 170g, 1 scoop, 1 bar" />
+        <div class="field-grid">
+          <div class="field">
+            <label for="fCategory">Category</label>
+            <input id="fCategory" type="text" list="categorySuggestions" placeholder="e.g., Dairy" />
+            <datalist id="categorySuggestions"></datalist>
+          </div>
+          <div class="field">
+            <label for="fServing">Serving Size</label>
+            <input id="fServing" type="text" placeholder="e.g., 170g, 1 slice" />
+          </div>
         </div>
         <div class="field-grid">
           <div class="field">
@@ -723,33 +886,32 @@
   <script>
     const STORAGE_KEY = 'diet_tracker_state_v1';
 
-    // Pre-loaded from your existing "Diet Calculator" Google Sheet (Fiber & Carbs default to 0)
+    // Synced from the updated "Inventory" tab in Diet Calculator (24 items)
     const DEFAULT_FOODS = [
-      { id: 'milk', name: 'Milk', serving: '300ml', calories: 175, protein: 15, fiber: 0, carbs: 0 },
-      { id: 'whey', name: 'Whey', serving: '44g', calories: 180, protein: 30, fiber: 0, carbs: 0 },
-      { id: 'protein-shake', name: 'Protein shake', serving: '', calories: 180, protein: 30, fiber: 0, carbs: 0 },
-      { id: 'protein-bar', name: 'Protein bar', serving: '', calories: 150, protein: 10, fiber: 0, carbs: 0 },
-      { id: 'fiber-brownie', name: 'Fiber brownie', serving: '', calories: 70, protein: 2, fiber: 0, carbs: 0 },
-      { id: 'string-cheese', name: 'String cheese', serving: '', calories: 80, protein: 7, fiber: 0, carbs: 0 },
-      { id: 'yogurt', name: 'Yogurt', serving: '170g', calories: 160, protein: 25, fiber: 0, carbs: 0 },
-      { id: 'granola', name: 'Granola', serving: '65g', calories: 270, protein: 9, fiber: 0, carbs: 0 },
-      { id: 'aldi-ciabatta', name: 'ALDI ciabatta', serving: '', calories: 220, protein: 8, fiber: 0, carbs: 0 },
-      { id: 'sliced-bread', name: 'Sliced bread', serving: '', calories: 120, protein: 5, fiber: 0, carbs: 0 },
-      { id: 'waffle', name: 'Waffle', serving: '', calories: 130, protein: 6, fiber: 0, carbs: 0 },
-      { id: 'sweet-potatoes', name: 'Sweet potatoes', serving: '110g', calories: 110, protein: 2, fiber: 0, carbs: 0 },
-      { id: 'tilapia', name: 'Tilapia', serving: '', calories: 90, protein: 18, fiber: 0, carbs: 0 },
-      { id: 'salmon', name: 'Salmon', serving: '', calories: 220, protein: 28, fiber: 0, carbs: 0 },
-      { id: 'egg', name: 'Egg', serving: '', calories: 80, protein: 6, fiber: 0, carbs: 0 },
-      { id: 'ham', name: 'Ham', serving: '84g', calories: 110, protein: 17, fiber: 0, carbs: 0 },
-      { id: 'bacon', name: 'Bacon', serving: '', calories: 70, protein: 5, fiber: 0, carbs: 0 },
-      { id: 'turkey-bacon', name: 'Turkey bacon', serving: '', calories: 50, protein: 6, fiber: 0, carbs: 0 },
-      { id: 'chicken-thighs', name: 'Chicken thighs', serving: '100g', calories: 210, protein: 26, fiber: 0, carbs: 0 },
-      { id: 'chicken-strips', name: 'Chicken strips (Realgood)', serving: '112g', calories: 120, protein: 21, fiber: 0, carbs: 0 },
-      { id: 'tortilla', name: 'Tortilla', serving: '', calories: 70, protein: 6, fiber: 0, carbs: 0 },
-      { id: 'pasta', name: 'Pasta', serving: '55g', calories: 200, protein: 7, fiber: 0, carbs: 0 },
-      { id: 'chicken-breast', name: 'Chicken breast', serving: '114g', calories: 150, protein: 24, fiber: 0, carbs: 0 },
-      { id: 'canned-tuna', name: 'Canned tuna in oil', serving: '113g / 5oz can', calories: 160, protein: 33, fiber: 0, carbs: 0 },
-      { id: 'dried-blueberries', name: 'Dried blueberries', serving: '40g', calories: 140, protein: 0, fiber: 0, carbs: 0 }
+      { id: 'milk', name: 'Milk', category: 'Dairy', serving: '300ml', calories: 175, protein: 15, fiber: 0, carbs: 0 },
+      { id: 'whey', name: 'Whey', category: 'Dairy', serving: '44g', calories: 180, protein: 30, fiber: 0, carbs: 0 },
+      { id: 'protein-shake', name: 'Protein shake', category: 'Dairy', serving: '', calories: 180, protein: 30, fiber: 0, carbs: 0 },
+      { id: 'protein-bar', name: 'Protein bar', category: 'Snacks', serving: '', calories: 150, protein: 10, fiber: 0, carbs: 0 },
+      { id: 'fiber-brownie', name: 'Fiber brownie', category: 'Snacks', serving: '', calories: 70, protein: 2, fiber: 0, carbs: 0 },
+      { id: 'string-cheese', name: 'String cheese', category: 'Dairy', serving: '', calories: 80, protein: 7, fiber: 0, carbs: 0 },
+      { id: 'yogurt', name: 'Yogurt', category: 'Dairy', serving: '170g', calories: 160, protein: 25, fiber: 0, carbs: 0 },
+      { id: 'granola', name: 'Granola', category: 'Grains & Carbs', serving: '65g', calories: 270, protein: 9, fiber: 0, carbs: 0 },
+      { id: 'aldi-ciabatta', name: 'ALDI ciabatta', category: 'Grains & Carbs', serving: '', calories: 220, protein: 8, fiber: 0, carbs: 0 },
+      { id: 'sliced-bread', name: 'Sliced bread', category: 'Grains & Carbs', serving: '', calories: 120, protein: 5, fiber: 0, carbs: 0 },
+      { id: 'waffle', name: 'Waffle', category: 'Grains & Carbs', serving: '', calories: 130, protein: 6, fiber: 0, carbs: 0 },
+      { id: 'sweet-potatoes', name: 'Sweet potatoes', category: 'Grains & Carbs', serving: '110g', calories: 110, protein: 2, fiber: 0, carbs: 0 },
+      { id: 'tilapia', name: 'Tilapia', category: 'Meat & Fish', serving: '', calories: 90, protein: 18, fiber: 0, carbs: 0 },
+      { id: 'salmon', name: 'Salmon', category: 'Meat & Fish', serving: '', calories: 220, protein: 28, fiber: 0, carbs: 0 },
+      { id: 'egg', name: 'Egg', category: 'Meat & Fish', serving: '', calories: 80, protein: 6, fiber: 0, carbs: 0 },
+      { id: 'ham', name: 'Ham', category: 'Meat & Fish', serving: '84g', calories: 110, protein: 17, fiber: 0, carbs: 0 },
+      { id: 'bacon', name: 'Bacon', category: 'Meat & Fish', serving: '1 slice', calories: 70, protein: 5, fiber: 0, carbs: 0 },
+      { id: 'turkey-bacon', name: 'Turkey bacon', category: 'Meat & Fish', serving: '1 slice', calories: 50, protein: 6, fiber: 0, carbs: 0 },
+      { id: 'chicken-thighs', name: 'Chicken thighs', category: 'Meat & Fish', serving: '100g', calories: 210, protein: 26, fiber: 0, carbs: 0 },
+      { id: 'tortilla', name: 'Tortilla', category: 'Grains & Carbs', serving: '', calories: 70, protein: 6, fiber: 0, carbs: 0 },
+      { id: 'pasta', name: 'Pasta', category: 'Grains & Carbs', serving: '55g', calories: 200, protein: 7, fiber: 0, carbs: 0 },
+      { id: 'chicken-breast', name: 'Chicken breast', category: 'Meat & Fish', serving: '114g', calories: 150, protein: 24, fiber: 0, carbs: 0 },
+      { id: 'canned-tuna', name: 'Tuna in oil', category: 'Meat & Fish', serving: '113g / 5oz can', calories: 160, protein: 33, fiber: 0, carbs: 0 },
+      { id: 'dried-blueberries', name: 'Dried blueberries', category: 'Fruits & Vegetables', serving: '40g', calories: 140, protein: 0, fiber: 0, carbs: 0 }
     ];
 
     const DEFAULT_COUNTS = {
@@ -762,8 +924,39 @@
     };
 
     const DEFAULT_GOALS = { calories: 2000, protein: 150, fiber: 30, carbs: 200 };
+    const DEFAULT_PREFS = {
+      todayView: 'list',
+      foodsView: 'list',
+      todaySort: 'name',
+      foodsSort: 'name'
+    };
 
     function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+    function migrateInventory(loaded) {
+      if (loaded.inventoryVersion >= 2) return loaded;
+      const defaultMap = new Map(DEFAULT_FOODS.map((f) => [f.id, f]));
+      const nextFoods = loaded.foods
+        .filter((f) => f.id !== 'chicken-strips')
+        .map((f) => {
+          const def = defaultMap.get(f.id);
+          if (!def) return { ...f, category: f.category || 'Uncategorized' };
+          return {
+            ...f,
+            name: f.id === 'canned-tuna' && f.name === 'Canned tuna in oil' ? 'Tuna in oil' : f.name,
+            serving: (!f.serving && def.serving) ? def.serving : f.serving,
+            category: f.category || def.category
+          };
+        });
+      const nextCounts = { ...(loaded.counts || {}) };
+      delete nextCounts['chicken-strips'];
+      return {
+        ...loaded,
+        foods: nextFoods,
+        counts: nextCounts,
+        inventoryVersion: 2
+      };
+    }
 
     function loadState() {
       try {
@@ -771,24 +964,33 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.foods)) {
-            return {
+            const migrated = migrateInventory({
               foods: parsed.foods,
               counts: parsed.counts || {},
-              goals: { ...DEFAULT_GOALS, ...(parsed.goals || {}) }
-            };
+              goals: { ...DEFAULT_GOALS, ...(parsed.goals || {}) },
+              prefs: { ...DEFAULT_PREFS, ...(parsed.prefs || {}) },
+              inventoryVersion: parsed.inventoryVersion || 1
+            });
+            if (parsed.inventoryVersion !== 2) {
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch (e) {}
+            }
+            return migrated;
           }
         }
       } catch (e) {}
       return {
         foods: clone(DEFAULT_FOODS),
         counts: clone(DEFAULT_COUNTS),
-        goals: clone(DEFAULT_GOALS)
+        goals: clone(DEFAULT_GOALS),
+        prefs: clone(DEFAULT_PREFS),
+        inventoryVersion: 2
       };
     }
 
     let state = loadState();
     let currentFilter = 'all';
-    let currentTab = 'today';
+    let todaySelectedCategories = new Set();
+    let adminSelectedCategories = new Set();
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -819,6 +1021,79 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function getAllCategories() {
+      const set = new Set();
+      for (const f of state.foods) {
+        set.add((f.category || '').trim() || 'Uncategorized');
+      }
+      return Array.from(set).sort((a, b) => a.localeCompare(b));
+    }
+
+    function sortFoods(items, mode) {
+      const copy = [...items];
+      if (mode === 'category') {
+        return copy.sort((a, b) => {
+          const ca = (a.category || 'Uncategorized');
+          const cb = (b.category || 'Uncategorized');
+          const diff = ca.localeCompare(cb);
+          return diff !== 0 ? diff : a.name.localeCompare(b.name);
+        });
+      }
+      if (mode === 'protein') {
+        return copy.sort((a, b) => (b.protein - a.protein) || a.name.localeCompare(b.name));
+      }
+      if (mode === 'eff') {
+        return copy.sort((a, b) => (proteinPer10(b) - proteinPer10(a)) || a.name.localeCompare(b.name));
+      }
+      return copy.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    function syncCategorySuggestions() {
+      const dl = document.getElementById('categorySuggestions');
+      dl.innerHTML = getAllCategories().map((c) => `<option value="${escapeHtml(c)}"></option>`).join('');
+    }
+
+    function renderFilterPanel(panelId, labelId, toggleId, selectedSet, sectionKey) {
+      const cats = getAllCategories();
+      // Drop any category that no longer exists
+      for (const c of Array.from(selectedSet)) {
+        if (!cats.includes(c)) selectedSet.delete(c);
+      }
+      const toggleBtn = document.getElementById(toggleId);
+      const lbl = document.getElementById(labelId);
+      if (selectedSet.size > 0) {
+        lbl.textContent = `Category (${selectedSet.size})`;
+        toggleBtn.classList.add('cat-active');
+      } else {
+        lbl.textContent = 'Category';
+        toggleBtn.classList.remove('cat-active');
+      }
+
+      const panel = document.getElementById(panelId);
+      panel.innerHTML = `
+        <div class="filter-panel-label">
+          <span>Filter by category (multi-select)</span>
+          ${selectedSet.size > 0 ? `<button class="btn btn-sm" style="padding:2px 8px;font-size:11px;" data-clear-cats="${sectionKey}">Clear</button>` : ''}
+        </div>
+        ${cats.map((c) => `
+          <button class="chip ${selectedSet.has(c) ? 'cat-active' : ''}" data-cat-section="${sectionKey}" data-cat-value="${escapeHtml(c)}">
+            ${escapeHtml(c)}
+          </button>
+        `).join('')}
+      `;
+    }
+
+    function syncViewButtons() {
+      document.querySelectorAll('.view-btn').forEach((btn) => {
+        const target = btn.dataset.viewTarget;
+        const mode = btn.dataset.viewMode;
+        const activeMode = target === 'today' ? state.prefs.todayView : state.prefs.foodsView;
+        btn.classList.toggle('active', mode === activeMode);
+      });
+      document.getElementById('todayList').classList.toggle('tile-view', state.prefs.todayView === 'tile');
+      document.getElementById('adminList').classList.toggle('tile-view', state.prefs.foodsView === 'tile');
     }
 
     function updateSummary() {
@@ -858,21 +1133,28 @@
 
     function renderToday() {
       const q = document.getElementById('todaySearch').value.trim().toLowerCase();
+      const sortMode = document.getElementById('todaySort').value;
+      const isTile = state.prefs.todayView === 'tile';
       const list = document.getElementById('todayList');
-      const items = state.foods.filter((f) => {
+
+      let items = state.foods.filter((f) => {
         const c = Number(state.counts[f.id] || 0);
+        const cat = (f.category || '').trim() || 'Uncategorized';
         if (currentFilter === 'selected' && c <= 0) return false;
-        if (q && !f.name.toLowerCase().includes(q) && !(f.serving || '').toLowerCase().includes(q)) return false;
+        if (todaySelectedCategories.size > 0 && !todaySelectedCategories.has(cat)) return false;
+        if (q && !f.name.toLowerCase().includes(q) && !(f.serving || '').toLowerCase().includes(q) && !cat.toLowerCase().includes(q)) return false;
         return true;
       });
+      items = sortFoods(items, sortMode);
 
       if (!items.length) {
-        list.innerHTML = `<div class="empty-state">${currentFilter === 'selected' ? 'No foods selected yet. Tap + on any food to add it.' : 'No matching foods found.'}</div>`;
+        list.innerHTML = `<div class="empty-state">${currentFilter === 'selected' ? 'No selected foods match your filters.' : 'No matching foods found.'}</div>`;
         return;
       }
 
       list.innerHTML = items.map((f) => {
         const c = Number(state.counts[f.id] || 0);
+        const cat = (f.category || '').trim() || 'Uncategorized';
         const eff = proteinPer10(f);
         const effClass = eff >= 1.0 ? 'pill-eff-high' : 'pill-eff-low';
         const extras = [];
@@ -890,6 +1172,7 @@
                 ${f.serving ? `<span class="food-serving">${escapeHtml(f.serving)}</span>` : ''}
               </div>
               <div class="food-meta">
+                ${isTile ? '' : `<span class="pill pill-cat">${escapeHtml(cat)}</span>`}
                 <span>${fmtNum(f.protein)}g P · ${fmtInt(f.calories)} cal${extraTxt}</span>
                 <span class="pill ${effClass}">${eff.toFixed(2)} P/10</span>
                 ${selectedBadge}
@@ -907,21 +1190,25 @@
 
     function renderAdmin() {
       const q = document.getElementById('adminSearch').value.trim().toLowerCase();
-      const sortBy = document.getElementById('adminSort').value;
+      const sortMode = document.getElementById('adminSort').value;
+      const isTile = state.prefs.foodsView === 'tile';
       const list = document.getElementById('adminList');
+
       let items = state.foods.filter((f) => {
-        if (q && !f.name.toLowerCase().includes(q) && !(f.serving || '').toLowerCase().includes(q)) return false;
+        const cat = (f.category || '').trim() || 'Uncategorized';
+        if (adminSelectedCategories.size > 0 && !adminSelectedCategories.has(cat)) return false;
+        if (q && !f.name.toLowerCase().includes(q) && !(f.serving || '').toLowerCase().includes(q) && !cat.toLowerCase().includes(q)) return false;
         return true;
       });
-      if (sortBy === 'name') items = [...items].sort((a, b) => a.name.localeCompare(b.name));
-      if (sortBy === 'eff') items = [...items].sort((a, b) => proteinPer10(b) - proteinPer10(a));
+      items = sortFoods(items, sortMode);
 
       if (!items.length) {
-        list.innerHTML = `<div class="empty-state">No foods found. Tap <strong>+ Add Food</strong> to create one.</div>`;
+        list.innerHTML = `<div class="empty-state">No foods match your filters. Tap <strong>+ Add Food</strong> to create one.</div>`;
         return;
       }
 
       list.innerHTML = items.map((f) => {
+        const cat = (f.category || '').trim() || 'Uncategorized';
         const eff = proteinPer10(f);
         const effClass = eff >= 1.0 ? 'pill-eff-high' : 'pill-eff-low';
         return `
@@ -932,11 +1219,12 @@
                 ${f.serving ? `<span class="food-serving">${escapeHtml(f.serving)}</span>` : ''}
               </div>
               <div class="food-meta">
-                <span>${fmtInt(f.calories)} cal · ${fmtNum(f.protein)}g P · ${fmtNum(f.fiber || 0)}g Fib · ${fmtNum(f.carbs || 0)}g C</span>
+                <span class="pill pill-cat">${escapeHtml(cat)}</span>
+                <span>${isTile ? `${fmtInt(f.calories)} cal · ${fmtNum(f.protein)}g P` : `${fmtInt(f.calories)} cal · ${fmtNum(f.protein)}g P · ${fmtNum(f.fiber || 0)}g Fib · ${fmtNum(f.carbs || 0)}g C`}</span>
                 <span class="pill ${effClass}">${eff.toFixed(2)} P/10</span>
               </div>
             </div>
-            <button class="btn btn-sm" data-action="edit-food">Edit</button>
+            <button class="btn btn-sm edit-row-btn" data-action="edit-food">Edit</button>
           </div>
         `;
       }).join('');
@@ -950,6 +1238,12 @@
     }
 
     function renderAll() {
+      document.getElementById('todaySort').value = state.prefs.todaySort;
+      document.getElementById('adminSort').value = state.prefs.foodsSort;
+      syncViewButtons();
+      syncCategorySuggestions();
+      renderFilterPanel('todayFilterPanel', 'todayFilterLbl', 'todayFilterToggle', todaySelectedCategories, 'today');
+      renderFilterPanel('adminFilterPanel', 'adminFilterLbl', 'adminFilterToggle', adminSelectedCategories, 'admin');
       updateSummary();
       renderToday();
       renderAdmin();
@@ -957,7 +1251,6 @@
     }
 
     function switchTab(tab) {
-      currentTab = tab;
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
       document.getElementById('tab-today').classList.toggle('hidden', tab !== 'today');
       document.getElementById('tab-foods').classList.toggle('hidden', tab !== 'foods');
@@ -966,9 +1259,11 @@
     }
 
     function openFoodModal(food = null) {
+      syncCategorySuggestions();
       document.getElementById('modalTitle').textContent = food ? 'Edit Food' : 'Add Food';
       document.getElementById('editFoodId').value = food ? food.id : '';
       document.getElementById('fName').value = food ? food.name : '';
+      document.getElementById('fCategory').value = food ? (food.category || '') : '';
       document.getElementById('fServing').value = food ? (food.serving || '') : '';
       document.getElementById('fCalories').value = food ? food.calories : '';
       document.getElementById('fProtein').value = food ? food.protein : '';
@@ -991,7 +1286,7 @@
       document.getElementById('effPreview').innerHTML = `Protein per 10 cal: <strong>${eff.toFixed(2)}g</strong>`;
     }
 
-    // Events
+    // Navigation & Modal events
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
@@ -1003,10 +1298,75 @@
     document.getElementById('fCalories').addEventListener('input', updateEffPreview);
     document.getElementById('fProtein').addEventListener('input', updateEffPreview);
 
+    // Search & Sort events
     document.getElementById('todaySearch').addEventListener('input', renderToday);
     document.getElementById('adminSearch').addEventListener('input', renderAdmin);
-    document.getElementById('adminSort').addEventListener('change', renderAdmin);
+    document.getElementById('todaySort').addEventListener('change', (e) => {
+      state.prefs.todaySort = e.target.value;
+      saveState();
+      renderToday();
+    });
+    document.getElementById('adminSort').addEventListener('change', (e) => {
+      state.prefs.foodsSort = e.target.value;
+      saveState();
+      renderAdmin();
+    });
 
+    // View mode (List / Tile) toggles
+    document.querySelectorAll('.view-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.viewTarget;
+        const mode = btn.dataset.viewMode;
+        if (target === 'today') {
+          state.prefs.todayView = mode;
+          syncViewButtons();
+          renderToday();
+        } else {
+          state.prefs.foodsView = mode;
+          syncViewButtons();
+          renderAdmin();
+        }
+        saveState();
+      });
+    });
+
+    // Category filter panel toggles & multi-select handlers
+    document.getElementById('todayFilterToggle').addEventListener('click', () => {
+      const panel = document.getElementById('todayFilterPanel');
+      const hidden = panel.classList.toggle('hidden');
+      document.getElementById('todayFilterToggle').setAttribute('aria-expanded', String(!hidden));
+    });
+    document.getElementById('adminFilterToggle').addEventListener('click', () => {
+      const panel = document.getElementById('adminFilterPanel');
+      const hidden = panel.classList.toggle('hidden');
+      document.getElementById('adminFilterToggle').setAttribute('aria-expanded', String(!hidden));
+    });
+
+    function handleFilterPanelClick(e, set, sectionKey, panelId, labelId, toggleId, rerender) {
+      const clearBtn = e.target.closest('[data-clear-cats]');
+      if (clearBtn) {
+        set.clear();
+        renderFilterPanel(panelId, labelId, toggleId, set, sectionKey);
+        rerender();
+        return;
+      }
+      const chip = e.target.closest('[data-cat-value]');
+      if (!chip) return;
+      const val = chip.dataset.catValue;
+      if (set.has(val)) set.delete(val);
+      else set.add(val);
+      renderFilterPanel(panelId, labelId, toggleId, set, sectionKey);
+      rerender();
+    }
+
+    document.getElementById('todayFilterPanel').addEventListener('click', (e) => {
+      handleFilterPanelClick(e, todaySelectedCategories, 'today', 'todayFilterPanel', 'todayFilterLbl', 'todayFilterToggle', renderToday);
+    });
+    document.getElementById('adminFilterPanel').addEventListener('click', (e) => {
+      handleFilterPanelClick(e, adminSelectedCategories, 'admin', 'adminFilterPanel', 'adminFilterLbl', 'adminFilterToggle', renderAdmin);
+    });
+
+    // All / Selected chips
     document.querySelectorAll('.chip[data-filter]').forEach((chip) => {
       chip.addEventListener('click', () => {
         currentFilter = chip.dataset.filter;
@@ -1064,6 +1424,7 @@
       const item = {
         id: id || `food-${Date.now()}`,
         name: document.getElementById('fName').value.trim(),
+        category: document.getElementById('fCategory').value.trim() || 'Uncategorized',
         serving: document.getElementById('fServing').value.trim(),
         calories: Number(document.getElementById('fCalories').value || 0),
         protein: Number(document.getElementById('fProtein').value || 0),
@@ -1128,11 +1489,13 @@
         try {
           const parsed = JSON.parse(String(reader.result));
           if (!Array.isArray(parsed.foods)) throw new Error('Invalid format');
-          state = {
+          state = migrateInventory({
             foods: parsed.foods,
             counts: parsed.counts || {},
-            goals: { ...DEFAULT_GOALS, ...(parsed.goals || {}) }
-          };
+            goals: { ...DEFAULT_GOALS, ...(parsed.goals || {}) },
+            prefs: { ...DEFAULT_PREFS, ...(parsed.prefs || {}) },
+            inventoryVersion: parsed.inventoryVersion || 1
+          });
           saveState();
           renderAll();
           showToast('Backup imported');
@@ -1145,15 +1508,19 @@
     });
 
     document.getElementById('restoreDefaultsBtn').addEventListener('click', () => {
-      if (!confirm('Restore the original 25 foods from Diet Calculator? This will replace your current food list.')) return;
+      if (!confirm('Restore the default 24 inventory items from Diet Calculator? This will replace your current food list.')) return;
       state = {
         foods: clone(DEFAULT_FOODS),
         counts: clone(DEFAULT_COUNTS),
-        goals: clone(DEFAULT_GOALS)
+        goals: clone(DEFAULT_GOALS),
+        prefs: state.prefs,
+        inventoryVersion: 2
       };
+      todaySelectedCategories.clear();
+      adminSelectedCategories.clear();
       saveState();
       renderAll();
-      showToast('Restored original foods');
+      showToast('Restored default inventory');
     });
 
     // Display today's date

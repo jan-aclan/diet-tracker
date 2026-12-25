@@ -848,6 +848,26 @@
         <button class="btn btn-primary" style="width: 100%;" id="saveGoalsBtn">Save Targets</button>
       </div>
 
+      <div class="card" style="margin-bottom: 12px;">
+        <h3 class="section-title">Google Sheet Sync (Inventory)</h3>
+        <p style="margin: 0 0 10px; font-size: 13px; color: var(--muted);">
+          Manually pull or push your <strong>Inventory</strong> tab using your private Apps Script link. Items match by their hidden ID so renaming foods stays synced.
+        </p>
+        <div class="field">
+          <label for="syncUrl">Apps Script Web App URL</label>
+          <input id="syncUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="syncToken">Sync Passphrase</label>
+          <input id="syncToken" type="password" placeholder="Your secret passphrase" autocomplete="off" />
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+          <button class="btn btn-violet" id="pullSheetBtn">↓ Pull from Sheet</button>
+          <button class="btn btn-primary" id="pushSheetBtn">↑ Push to Sheet</button>
+        </div>
+        <div id="syncStatus" style="font-size: 12px; color: var(--muted); min-height: 16px;">Not synced yet.</div>
+      </div>
+
       <div class="card">
         <h3 class="section-title">Backup & Data</h3>
         <p style="margin: 0 0 12px; font-size: 13px; color: var(--muted);">
@@ -939,6 +959,7 @@
 
   <script>
     const STORAGE_KEY = 'diet_tracker_state_v1';
+    const SYNC_KEY = 'diet_tracker_sync_v1';
 
     // Synced from the "Inventory" tab in Diet Calculator (24 items)
     const DEFAULT_FOODS = [
@@ -1297,6 +1318,7 @@
       document.getElementById('goalProtein').value = state.goals.protein;
       document.getElementById('goalFiber').value = state.goals.fiber;
       document.getElementById('goalCarbs').value = state.goals.carbs;
+      renderSyncSettings();
     }
 
     function renderAll() {
@@ -1484,7 +1506,7 @@
       e.preventDefault();
       const id = document.getElementById('editFoodId').value;
       const item = {
-        id: id || `food-${Date.now()}`,
+        id: id || `food-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         name: document.getElementById('fName').value.trim(),
         category: document.getElementById('fCategory').value.trim() || 'Uncategorized',
         serving: document.getElementById('fServing').value.trim(),
@@ -1583,6 +1605,180 @@
       saveState();
       renderAll();
       showToast('Restored default inventory');
+    });
+
+    // --- Google Sheet Inventory Sync (matches by hidden food ID) ---
+    function loadSyncConfig() {
+      try {
+        const raw = localStorage.getItem(SYNC_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { url: '', token: '', lastSyncedAt: '' };
+    }
+    let syncConfig = loadSyncConfig();
+
+    function saveSyncConfig() {
+      try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncConfig)); } catch (e) {}
+    }
+
+    function setSyncStatus(msg, isError = false) {
+      const el = document.getElementById('syncStatus');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.color = isError ? 'var(--sienna-text)' : 'var(--muted)';
+    }
+
+    function renderSyncSettings() {
+      const urlEl = document.getElementById('syncUrl');
+      const tokEl = document.getElementById('syncToken');
+      if (urlEl) urlEl.value = syncConfig.url || '';
+      if (tokEl) tokEl.value = syncConfig.token || '';
+      if (syncConfig.lastSyncedAt) {
+        try {
+          setSyncStatus(`Last synced: ${new Date(syncConfig.lastSyncedAt).toLocaleString()}`);
+        } catch (e) {
+          setSyncStatus(`Last synced: ${syncConfig.lastSyncedAt}`);
+        }
+      } else {
+        setSyncStatus('Not synced yet.');
+      }
+    }
+
+    function getSyncInputs() {
+      const url = document.getElementById('syncUrl').value.trim();
+      const token = document.getElementById('syncToken').value.trim();
+      syncConfig.url = url;
+      syncConfig.token = token;
+      saveSyncConfig();
+      if (!url || !token) {
+        setSyncStatus('Please enter both your Web App URL and Sync Passphrase.', true);
+        return null;
+      }
+      return { url, token };
+    }
+
+    function foodsEqual(a, b) {
+      return (
+        a.name === b.name &&
+        (a.serving || '') === (b.serving || '') &&
+        (a.category || 'Uncategorized') === (b.category || 'Uncategorized') &&
+        Number(a.calories || 0) === Number(b.calories || 0) &&
+        Number(a.protein || 0) === Number(b.protein || 0) &&
+        Number(a.fiber || 0) === Number(b.fiber || 0) &&
+        Number(a.carbs || 0) === Number(b.carbs || 0)
+      );
+    }
+
+    document.getElementById('syncUrl').addEventListener('change', (e) => {
+      syncConfig.url = e.target.value.trim();
+      saveSyncConfig();
+    });
+    document.getElementById('syncToken').addEventListener('change', (e) => {
+      syncConfig.token = e.target.value.trim();
+      saveSyncConfig();
+    });
+
+    document.getElementById('pullSheetBtn').addEventListener('click', async () => {
+      const cfg = getSyncInputs();
+      if (!cfg) return;
+      const btn = document.getElementById('pullSheetBtn');
+      btn.disabled = true;
+      setSyncStatus('Checking Google Sheet...');
+      try {
+        const sep = cfg.url.includes('?') ? '&' : '?';
+        const res = await fetch(`${cfg.url}${sep}action=pull&token=${encodeURIComponent(cfg.token)}`, {
+          method: 'GET'
+        });
+        const data = await res.json();
+        if (!data.ok || !Array.isArray(data.foods)) {
+          throw new Error(data.error || 'Unexpected response from Google Sheet.');
+        }
+
+        const localById = new Map(state.foods.map((f) => [f.id, f]));
+        const remoteById = new Map(data.foods.map((f) => [f.id, f]));
+
+        let added = 0, updated = 0;
+        const removedNames = [];
+        for (const rf of data.foods) {
+          const lf = localById.get(rf.id);
+          if (!lf) added++;
+          else if (!foodsEqual(lf, rf)) updated++;
+        }
+        for (const lf of state.foods) {
+          if (!remoteById.has(lf.id)) removedNames.push(lf.name);
+        }
+
+        if (added === 0 && updated === 0 && removedNames.length === 0) {
+          syncConfig.lastSyncedAt = data.syncedAt || new Date().toISOString();
+          saveSyncConfig();
+          renderSyncSettings();
+          showToast('Already up to date');
+          return;
+        }
+
+        const lines = [
+          'Pull from Google Sheet (Inventory):',
+          `• ${updated} updated`,
+          `• ${added} added`,
+          `• ${removedNames.length} removed${removedNames.length ? ` (${removedNames.slice(0, 5).join(', ')}${removedNames.length > 5 ? '...' : ''})` : ''}`,
+          '',
+          'Apply these changes to this phone? (Counts for matching IDs stay intact.)'
+        ];
+        if (!confirm(lines.join('\n'))) {
+          setSyncStatus('Pull cancelled.');
+          return;
+        }
+
+        state.foods = data.foods;
+        for (const id of Object.keys(state.counts)) {
+          if (!remoteById.has(id)) delete state.counts[id];
+        }
+        saveState();
+        syncConfig.lastSyncedAt = data.syncedAt || new Date().toISOString();
+        saveSyncConfig();
+        renderAll();
+        showToast('Pulled from Sheet');
+      } catch (err) {
+        setSyncStatus(`Pull failed: ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('pushSheetBtn').addEventListener('click', async () => {
+      const cfg = getSyncInputs();
+      if (!cfg) return;
+      if (!confirm(`Overwrite the "Inventory" tab in Google Sheets with all ${state.foods.length} foods from this phone?`)) {
+        setSyncStatus('Push cancelled.');
+        return;
+      }
+      const btn = document.getElementById('pushSheetBtn');
+      btn.disabled = true;
+      setSyncStatus('Pushing to Google Sheet...');
+      try {
+        // text/plain avoids CORS preflight OPTIONS requests on Google Apps Script Web Apps
+        const res = await fetch(cfg.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            token: cfg.token,
+            action: 'push',
+            foods: state.foods
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          throw new Error(data.error || 'Unexpected response from Google Sheet.');
+        }
+        syncConfig.lastSyncedAt = data.syncedAt || new Date().toISOString();
+        saveSyncConfig();
+        renderSyncSettings();
+        showToast(`Pushed ${data.count} foods to Sheet`);
+      } catch (err) {
+        setSyncStatus(`Push failed: ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     // Display today's date

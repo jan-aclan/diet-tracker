@@ -698,7 +698,7 @@
           <div class="subtitle" id="todayDateLabel">Daily Macro Planner</div>
         </div>
       </div>
-      <button class="btn btn-violet btn-sm" id="headerActionBtn">+ Add Food</button>
+      <label for="hapticSwitch" role="button" tabindex="0" class="btn btn-violet btn-sm" id="headerActionBtn">+ Add Food</label>
     </header>
 
     <!-- TAB 1: TODAY -->
@@ -845,7 +845,7 @@
             <input id="goalCarbs" type="number" min="0" step="5" />
           </div>
         </div>
-        <button class="btn btn-primary" style="width: 100%;" id="saveGoalsBtn">Save Targets</button>
+        <label for="hapticSwitch" role="button" tabindex="0" class="btn btn-primary" style="width: 100%;" id="saveGoalsBtn">Save Targets</button>
       </div>
 
       <div class="card">
@@ -859,18 +859,16 @@
           <input id="syncToken" type="password" placeholder="Your secret passphrase" autocomplete="off" />
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
-          <button class="btn btn-violet" id="pullSheetBtn">↓ Pull from Sheet</button>
-          <button class="btn btn-primary" id="pushSheetBtn">↑ Push to Sheet</button>
+          <label for="hapticSwitch" role="button" tabindex="0" class="btn btn-violet" id="pullSheetBtn">↓ Pull from Sheet</label>
+          <label for="hapticSwitch" role="button" tabindex="0" class="btn btn-primary" id="pushSheetBtn">↑ Push to Sheet</label>
         </div>
         <div id="syncStatus" style="font-size: 12px; color: var(--muted); min-height: 16px;">Not synced yet.</div>
       </div>
     </section>
   </div>
 
-  <!-- Hidden iOS 18+ Taptic Engine switch for haptic feedback -->
-  <label id="hapticLabel" style="position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;left:-9999px;" aria-hidden="true">
-    <input id="hapticSwitch" type="checkbox" switch />
-  </label>
+  <!-- Hidden native switch — physical taps on linked <label for="hapticSwitch"> buttons trigger iOS Taptic Engine -->
+  <input id="hapticSwitch" type="checkbox" switch style="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;" aria-hidden="true" />
 
   <!-- BOTTOM NAVIGATION -->
   <nav class="nav" aria-label="Primary">
@@ -936,7 +934,7 @@
         </div>
         <div style="display: flex; gap: 8px;">
           <button type="button" class="btn btn-danger hidden" id="deleteFoodBtn">Delete</button>
-          <button type="submit" class="btn btn-primary" style="flex: 1;">Save Food</button>
+          <label for="hapticSwitch" role="button" tabindex="0" class="btn btn-primary" style="flex: 1;" id="saveFoodBtn">Save Food</label>
         </div>
       </form>
     </div>
@@ -1085,17 +1083,10 @@
       showToast._t = setTimeout(() => el.classList.remove('show'), 1800);
     }
 
-    // Tactile haptic feedback (native vibrate on Android, hidden iOS 18+ switch tap on iPhone Safari)
+    // Fallback vibrate for Android; iOS fires natively from <label for="hapticSwitch"> physical taps
     function triggerHaptic() {
       try {
-        if (navigator.vibrate) {
-          navigator.vibrate(12);
-          return;
-        }
-      } catch (e) {}
-      try {
-        const label = document.getElementById('hapticLabel');
-        if (label) label.click();
+        if (navigator.vibrate) navigator.vibrate(12);
       } catch (e) {}
     }
 
@@ -1271,9 +1262,9 @@
               </div>
             </div>
             <div class="stepper">
-              <button class="step-btn" data-action="dec" aria-label="Decrease ${escapeHtml(f.name)}">−</button>
+              <label for="hapticSwitch" role="button" tabindex="0" class="step-btn" data-action="dec" aria-label="Decrease ${escapeHtml(f.name)}">−</label>
               <span class="step-count" data-action="edit-count" title="Tap to type exact serving">${fmtNum(c)}</span>
-              <button class="step-btn plus" data-action="inc" aria-label="Increase ${escapeHtml(f.name)}">+</button>
+              <label for="hapticSwitch" role="button" tabindex="0" class="step-btn plus" data-action="inc" aria-label="Increase ${escapeHtml(f.name)}">+</label>
             </div>
           </div>
         `;
@@ -1516,6 +1507,10 @@
       if (food) openFoodModal(food);
     });
 
+    document.getElementById('saveFoodBtn').addEventListener('click', () => {
+      document.getElementById('foodForm').requestSubmit();
+    });
+
     document.getElementById('foodForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const id = document.getElementById('editFoodId').value;
@@ -1645,7 +1640,9 @@
       const cfg = getSyncInputs();
       if (!cfg) return;
       const btn = document.getElementById('pullSheetBtn');
-      btn.disabled = true;
+      if (btn.dataset.busy === '1') return;
+      btn.dataset.busy = '1';
+      btn.style.opacity = '0.6';
       setSyncStatus('Checking Google Sheet...');
       try {
         const sep = cfg.url.includes('?') ? '&' : '?';
@@ -1705,19 +1702,22 @@
       } catch (err) {
         setSyncStatus(`Pull failed: ${err.message}`, true);
       } finally {
-        btn.disabled = false;
+        btn.dataset.busy = '0';
+        btn.style.opacity = '';
       }
     });
 
     document.getElementById('pushSheetBtn').addEventListener('click', async () => {
       const cfg = getSyncInputs();
       if (!cfg) return;
+      const btn = document.getElementById('pushSheetBtn');
+      if (btn.dataset.busy === '1') return;
       if (!confirm(`Overwrite the "Inventory" tab in Google Sheets with all ${state.foods.length} foods from this phone?`)) {
         setSyncStatus('Push cancelled.');
         return;
       }
-      const btn = document.getElementById('pushSheetBtn');
-      btn.disabled = true;
+      btn.dataset.busy = '1';
+      btn.style.opacity = '0.6';
       setSyncStatus('Pushing to Google Sheet...');
       try {
         // text/plain avoids CORS preflight OPTIONS requests on Google Apps Script Web Apps
@@ -1742,7 +1742,8 @@
       } catch (err) {
         setSyncStatus(`Push failed: ${err.message}`, true);
       } finally {
-        btn.disabled = false;
+        btn.dataset.busy = '0';
+        btn.style.opacity = '';
       }
     });
 
